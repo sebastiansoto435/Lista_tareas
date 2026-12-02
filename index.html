@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicación web para administrar tareas y visualizar el progreso.">
+  <title>Lista de tareas con progreso</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <span class="etiqueta">JS</span>
+      <h1>Lista de tareas</h1>
+      <p class="subtitulo">Organiza tus pendientes y lleva el control de tu progreso.</p>
+    </header>
+
+    <section class="panel-progreso" aria-label="Resumen del progreso">
+      <div class="resumen">
+        <p>Total: <strong id="total-tareas">0</strong></p>
+        <p>Completadas: <strong id="tareas-completadas">0</strong></p>
+        <p>Pendientes: <strong id="tareas-pendientes">0</strong></p>
+      </div>
+      <div class="barra-progreso" role="progressbar" aria-label="Progreso de tareas"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra-progreso">
+        <div class="barra-progreso__relleno" id="progreso-relleno"></div>
+      </div>
+      <p class="texto-progreso" id="texto-progreso">0 % completado</p>
+    </section>
+
+    <section class="panel-tareas" aria-label="Administrar tareas">
+      <form id="formulario-tarea" novalidate>
+        <label class="visualmente-oculto" for="entrada-tarea">Escribe una tarea</label>
+        <div class="grupo-entrada">
+          <input type="text" id="entrada-tarea" placeholder="Escribe una tarea..." autocomplete="off">
+          <button class="boton boton-agregar" type="submit">Agregar</button>
+        </div>
+        <p class="mensaje-error" id="mensaje-error" role="alert" aria-live="polite"></p>
+      </form>
+
+      <p class="mensaje-vacio" id="mensaje-vacio">No hay tareas registradas.</p>
+      <ul class="lista-tareas" id="lista-tareas" aria-label="Lista de tareas"></ul>
+    </section>
+    <footer class="pie">Tu progreso, paso a paso.</footer>
+  </main>
+</body>
+</html>

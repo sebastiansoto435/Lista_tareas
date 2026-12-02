@@ -1,0 +1,250 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #202124;
+  background: #f4f6f8;
+  font-synthesis: none;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 16px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(25, 35, 50, 0.07);
+}
+
+.encabezado {
+  margin-bottom: 26px;
+}
+
+.etiqueta {
+  display: inline-grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: #f5df25;
+  color: #111111;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 6vw, 2.35rem);
+  line-height: 1.15;
+}
+
+.subtitulo {
+  margin: 10px 0 0;
+  color: #687078;
+  line-height: 1.5;
+}
+
+.panel-progreso {
+  padding: 18px;
+  margin-bottom: 24px;
+  border: 1px solid #e6e9ed;
+  border-radius: 10px;
+  background: #fafbfc;
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  justify-content: space-between;
+}
+
+.resumen p {
+  margin: 0 0 14px;
+  color: #555d66;
+  font-size: 0.94rem;
+}
+
+.resumen strong {
+  color: #202124;
+}
+
+.barra-progreso {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e5e9ee;
+}
+
+.barra-progreso__relleno {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #20a477;
+  transition: width 180ms ease;
+}
+
+.texto-progreso {
+  margin: 10px 0 0;
+  color: #287b60;
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.grupo-entrada {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid #cfd5dc;
+  border-radius: 7px;
+  outline: none;
+  font: inherit;
+}
+
+input:focus {
+  border-color: #3579d4;
+  box-shadow: 0 0 0 3px rgba(53, 121, 212, 0.13);
+}
+
+.boton {
+  padding: 11px 15px;
+  border: 0;
+  border-radius: 7px;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.boton:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.boton:focus-visible {
+  outline: 3px solid rgba(53, 121, 212, 0.3);
+  outline-offset: 2px;
+}
+
+.boton-agregar {
+  background: #2868bd;
+}
+
+.boton-agregar:hover {
+  background: #1f559d;
+}
+
+.mensaje-error {
+  min-height: 20px;
+  margin: 7px 0 0;
+  color: #c62828;
+  font-size: 0.88rem;
+}
+
+.mensaje-vacio {
+  padding: 18px 12px;
+  margin: 0;
+  color: #78818a;
+  text-align: center;
+}
+
+.lista-tareas {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tarea {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e2e6eb;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.tarea__texto {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.tarea__acciones {
+  display: flex;
+  flex-shrink: 0;
+  gap: 7px;
+}
+
+.boton-completar {
+  background: #16865f;
+}
+
+.boton-completar:hover:not(:disabled) {
+  background: #116b4b;
+}
+
+.boton-eliminar {
+  background: #d74646;
+}
+
+.boton-eliminar:hover {
+  background: #b83232;
+}
+
+.boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.tarea.completada {
+  border-color: #b9e4d2;
+  background: #eaf7f1;
+}
+
+.tarea.completada .tarea__texto {
+  color: #68766f;
+  text-decoration: line-through;
+}
+
+.pie {
+  padding-top: 22px;
+  color: #9aa1a8;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
