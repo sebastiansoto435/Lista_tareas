@@ -45,3 +45,39 @@ function crearTarea(texto) {
   listaTareas.append(elementoTarea);
 }
 
+// Actualiza contadores, porcentaje, barra
+function actualizarProgreso() {
+  const tareas = listaTareas.querySelectorAll(".tarea");
+  const total = tareas.length;
+  const completadas = listaTareas.querySelectorAll(".tarea.completada").length;
+  const pendientes = total - completadas;
+  const porcentaje = total === 0 ? 0 : Math.round((completadas / total) * 100);
+
+  totalTareas.textContent = total;
+  tareasCompletadas.textContent = completadas;
+  tareasPendientes.textContent = pendientes;
+  textoProgreso.textContent = `${porcentaje} % completado`;
+  progresoRelleno.style.width = `${porcentaje}%`;
+  barraProgreso.setAttribute("aria-valuenow", String(porcentaje));
+  mensajeVacio.hidden = total !== 0;
+}
+
+// Agregar tarea
+formulario.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+
+  const texto = entradaTarea.value.trim();
+
+  if (texto === "") {
+    mensajeError.textContent = "Escribe una tarea antes de agregarla.";
+    entradaTarea.focus();
+    return;
+  }
+
+  crearTarea(texto);
+  entradaTarea.value = "";
+  mensajeError.textContent = "";
+  actualizarProgreso();
+  entradaTarea.focus();
+});
+
