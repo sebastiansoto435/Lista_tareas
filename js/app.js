@@ -81,3 +81,29 @@ formulario.addEventListener("submit", (evento) => {
   entradaTarea.focus();
 });
 
+// eventos
+listaTareas.addEventListener("click", (evento) => {
+  const boton = evento.target.closest("button[data-accion]");
+
+  if (!boton || !listaTareas.contains(boton)) {
+    return;
+  }
+
+  const tarea = boton.closest(".tarea");
+
+  if (!tarea) {
+    return;
+  }
+
+  const accion = boton.dataset.accion;
+
+  if (accion === "eliminar") {
+    tarea.remove();
+  }
+
+  actualizarProgreso();
+});
+
+// Estado inicial.
+actualizarProgreso();
+
